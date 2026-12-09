@@ -12,13 +12,55 @@
 	<style>
       canvas {
       border: 1px solid #d3d3d3;
-      background-image: url(images/clouds.jpg);
       margin: 0 auto;
       display: block;
       }
    </style>
+   <!-- write your code here -->
+<script src="https://code.createjs.com/1.0.0/createjs.min.js"></script>
+<script src="InteractiveAnimation-Mathison.js?1796850919649"></script>
+<script>
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+  canvas = document.getElementById("canvas");
+  anim_container = document.getElementById("animation_container");
+  dom_overlay_container = document.getElementById("dom_overlay_container");
+  var comp=AdobeAn.getComposition("94444B17DF1A0946BD10224677AF10A4");
+  var lib=comp.getLibrary();
+  handleComplete({},comp);
+}
+function handleComplete(evt,comp) {
+  //This function is always called, irrespective of the content. You can use the variable "stage" after it is created in token create_stage.
+  var lib=comp.getLibrary();
+  var ss=comp.getSpriteSheet();
+  exportRoot = new lib.InteractiveAnimationMathison();
+  stage = new lib.Stage(canvas);
+  stage.enableMouseOver();  
+  //Registers the "tick" event listener.
+  fnStartAnimation = function() {
+    stage.addChild(exportRoot);
+    createjs.Ticker.framerate = lib.properties.fps;
+    createjs.Ticker.addEventListener("tick", stage);
+  }     
+  //Code to support hidpi screens and responsive scaling.
+  AdobeAn.makeResponsive(false,'both',false,1,[canvas,anim_container,dom_overlay_container]); 
+  AdobeAn.compositionLoaded(lib.properties.id);
+  fnStartAnimation();
+}
+function runAnimations () {
+    // Make sure your init functions are called here. An example of an unedited function is below. When you change the names be sure to change them here and add each one.
+    init();
+
+
+}
+
+window.onload = function (e) {
+    runAnimations();
+}
+</script>
+<!-- write your code here -->
 </head>
-<body onload="startGame()">
+<body onload="init()">
 <body>	
 	<header>
 		<h1><img src="images/logo.png" height="150" width="360" alt="logo" class="img-fluid logo"></h1>
@@ -86,7 +128,22 @@
         </div>
       </div>
       </div>    
-    </div>     
+    </div> 
+      <h3>Adobe Animate Class</h3>
+        <p>During this class I learned different types of animating and drawing in Adobe Animate. This includes using Action Wizard, the Bone tool and frame by frame tweens. Here I will show my favorite projects from that class.</p> 
+        <div class="row">
+        <div class="col-sm-6">
+          <h4>Animate Button Project</h4>
+          <p>This project was to show how to create a button with an animation. It needed a idle, hover, and hit animation. While the animation itself is pretty simple the html part took quite a long time. Click on the lines of the cat to see the different animations!</p>
+        </div>
+        <div class="col-sm-6">
+          <div id="animation_container" style="background-color:rgba(255, 255, 255, 1.00); width:320px; height:240px">
+    <canvas id="canvas" width="320" height="240" style="position: absolute; display: block; background-color:rgba(255, 255, 255, 1.00);"></canvas>
+    <div id="dom_overlay_container" style="pointer-events:none; overflow:hidden; width:320px; height:240px; position: absolute; left: 0px; top: 0px; display: block;">
+    </div>
+  </div>
+        </div>
+      </div>   
   </main>        
 	<footer>
 		<div class="container-fluid">
